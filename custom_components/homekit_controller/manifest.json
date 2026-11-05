@@ -12,10 +12,16 @@
       "manufacturer_id": 76
     }
   ],
+  "categories": [
+    "hubs_protocols"
+  ],
   "codeowners": [
     "@itsjustdeepred"
   ],
   "config_flow": true,
+  "connectivity": [
+    "homekit"
+  ],
   "dependencies": [
     "bluetooth_adapters",
     "zeroconf"
@@ -33,5 +39,5 @@
     "_hap._tcp.local.",
     "_hap._udp.local."
   ],
-  "version": "2026.10.08"
+  "version": "2026.11.05"
 }
