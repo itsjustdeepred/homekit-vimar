@@ -20,9 +20,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Clone Home Assistant Core (Master stable branch)
+      - name: Clone Home Assistant Core (master = latest stable release)
         run: |
           git clone --depth 1 -b master https://github.com/home-assistant/core.git ha-core
+
+      - name: Read upstream Home Assistant version
+        run: |
+          HA_VERSION=$(python3 scripts/ha_version.py ha-core/homeassistant/const.py)
+          HA_SHA=$(git -C ha-core rev-parse HEAD)
+          echo "HA_VERSION=$HA_VERSION" >> $GITHUB_ENV
+          echo "HA_SHA=$HA_SHA" >> $GITHUB_ENV
+          echo "Home Assistant $HA_VERSION ($HA_SHA)"
 
       - name: Sync homekit_controller folder
         run: |
@@ -52,10 +60,21 @@ jobs:
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Inject today's Version into manifest.json
+      - name: Inject upstream Home Assistant version into manifest.json
         if: steps.check.outputs.changed == 'true'
         run: |
-          VERSION=$(date +%Y.%m.%d)
+          # La release prende il nome dalla versione di HA da cui arriva il codice
+          # (es. v2026.12.3). Se il tag esiste già, cioè cambia solo la patch sullo
+          # stesso codice HA, si aggiunge un quarto numero: v2026.12.3.1, .2, ...
+          # Non "-1" né ".post1": per AwesomeVersion, che HA e il Marketplace usano per
+          # confrontare le versioni, 2026.12.3-1 non è più alta di 2026.12.3 e il
+          # Marketplace non la proporrebbe come aggiornamento.
+          VERSION="$HA_VERSION"
+          N=0
+          while git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; do
+            N=$((N + 1))
+            VERSION="$HA_VERSION.$N"
+          done
           jq --arg ver "$VERSION" '.version = $ver' custom_components/homekit_controller/manifest.json > tmp.json
           mv tmp.json custom_components/homekit_controller/manifest.json
           echo "VERSION=v$VERSION" >> $GITHUB_ENV
@@ -68,12 +87,12 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add custom_components/
-          git commit -m "Sync upstream, update codeowners and apply Vimar dimmer fix (${{ env.VERSION }})"
+          git commit -m "Sync homekit_controller from Home Assistant $HA_VERSION and apply Vimar dimmer fix ($VERSION)"
           git push origin main
 
-          git tag ${{ env.VERSION }}
-          git push origin ${{ env.VERSION }}
+          git tag "$VERSION"
+          git push origin "$VERSION"
 
-          gh release create ${{ env.VERSION }} \
-            --title "Release ${{ env.VERSION }}" \
-            --notes "Automatic bump to ${{ env.VERSION }}"
+          gh release create "$VERSION" \
+            --title "Release $VERSION" \
+            --notes "homekit_controller from Home Assistant $HA_VERSION (home-assistant/core@$HA_SHA) with the Vimar dimmer patch."
