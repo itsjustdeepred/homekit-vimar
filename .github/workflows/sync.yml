@@ -39,6 +39,21 @@ jobs:
           cp -r ha-core/homeassistant/components/homekit_controller custom_components/
           rm -rf ha-core
 
+      - name: Add the translations from the Home Assistant wheel
+        run: |
+          # Nel repository di core c'è solo strings.json: le traduzioni vengono aggiunte
+          # quando si costruisce il pacchetto. Per un'integrazione personalizzata HA legge
+          # solo translations/, e senza mancano i testi della configurazione e i nomi
+          # tradotti delle entità.
+          python3 -m pip download --no-deps --only-binary=:all: --ignore-requires-python \
+            -d ha-wheel "homeassistant==$HA_VERSION"
+          unzip -q ha-wheel/homeassistant-*.whl \
+            'homeassistant/components/homekit_controller/translations/*' -d ha-wheel
+          mv ha-wheel/homeassistant/components/homekit_controller/translations \
+            custom_components/homekit_controller/
+          test -s custom_components/homekit_controller/translations/en.json
+          rm -rf ha-wheel
+
       - name: Apply Vimar Patch dynamically (Python)
         run: python3 scripts/apply_vimar_patch.py
 
