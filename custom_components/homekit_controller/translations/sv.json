@@ -1,0 +1,213 @@
+{
+    "config": {
+        "abort": {
+            "accessory_disconnected_error": "Ett anslutningsfel uppstod vid f\u00f6rs\u00f6k att parkoppla enheten.\n\n{error}",
+            "accessory_not_found_error": "Det g\u00e5r inte att parkoppla enheten eftersom den inte l\u00e4ngre kan hittas.",
+            "already_configured": "Tillbeh\u00f6ret \u00e4r redan konfigurerat med den h\u00e4r styrenheten.",
+            "already_in_progress": "Konfigurationen p\u00e5g\u00e5r redan. Slutf\u00f6r den innan du startar en ny.",
+            "already_paired": "Det h\u00e4r tillbeh\u00f6ret \u00e4r redan kopplat till en annan enhet. \u00c5terst\u00e4ll tillbeh\u00f6ret och f\u00f6rs\u00f6k igen.",
+            "ignored_model": "HomeKit-st\u00f6d f\u00f6r den h\u00e4r modellen blockeras eftersom en mer komplett inbyggd integration \u00e4r tillg\u00e4nglig.",
+            "invalid_config_entry": "Den h\u00e4r enheten visas som redo att paras ihop, men det finns redan en motstridig konfigurationspost f\u00f6r den i Home Assistant som f\u00f6rst m\u00e5ste tas bort.",
+            "invalid_properties": "Ogiltiga egenskaper har meddelats av enheten.",
+            "no_devices": "Inga oparade enheter kunde hittas"
+        },
+        "error": {
+            "authentication_error": "Felaktig HomeKit-kod. Kontrollera den och f\u00f6rs\u00f6k igen.",
+            "insecure_setup_code": "Den beg\u00e4rda installationskoden \u00e4r os\u00e4ker eftersom den \u00e4r alltf\u00f6r enkel. Tillbeh\u00f6ret uppfyller inte grundl\u00e4ggande s\u00e4kerhetskrav.",
+            "max_peers_error": "Enheten nekade parkopplingsf\u00f6rs\u00f6ket eftersom det inte finns n\u00e5got ledigt utrymme kvar i parkopplingsminnet.",
+            "pairing_failed": "Ett ohanterat fel intr\u00e4ffade n\u00e4r enheten skulle parkopplas. Det kan vara ett tillf\u00e4lligt fel eller s\u00e5 kanske enheten inte st\u00f6ds \u00e4nnu: {error}",
+            "unable_to_pair": "Det gick inte att parkoppla. F\u00f6rs\u00f6k igen.",
+            "unknown_error": "Enheten rapporterade ett ok\u00e4nt fel. Parkopplingen misslyckades."
+        },
+        "flow_title": "{name} ({category})",
+        "step": {
+            "busy_error": {
+                "description": "Avbryt parkopplingen p\u00e5 alla styrenheter, eller f\u00f6rs\u00f6k starta om enheten och f\u00f6rs\u00f6k sedan parkoppla igen.",
+                "title": "Enheten parkopplas redan med en annan styrenhet"
+            },
+            "max_tries_error": {
+                "description": "Enheten har f\u00e5tt mer \u00e4n 100 misslyckade autentiseringsf\u00f6rs\u00f6k. F\u00f6rs\u00f6k starta om enheten och f\u00f6rs\u00f6k sedan parkoppla igen.",
+                "title": "Maximalt antal autentiseringsf\u00f6rs\u00f6k har \u00f6verskridits"
+            },
+            "pair": {
+                "data": {
+                    "allow_insecure_setup_codes": "Till\u00e5t parkoppling med os\u00e4kra installationskoder.",
+                    "pairing_code": "Parkopplingskod"
+                },
+                "description": "HomeKit-enheten kommunicerar med {name} ({category}) \u00f6ver det lokala n\u00e4tverket med en s\u00e4ker, krypterad anslutning, utan en separat HomeKit-styrenhet eller iCloud. Ange din \u00e5ttasiffriga HomeKit-parkopplingskod (i formatet XXX-XX-XXX) f\u00f6r att anv\u00e4nda tillbeh\u00f6ret. Koden finns vanligtvis p\u00e5 enheten eller i f\u00f6rpackningen, ofta n\u00e4ra en HomeKit-streckkod och bredvid bilden av ett litet hus.",
+                "title": "Parkoppla med en enhet via HomeKit Accessory Protocol"
+            },
+            "protocol_error": {
+                "description": "Enheten kanske inte \u00e4r i parkopplingsl\u00e4ge och kan kr\u00e4va en fysisk eller virtuell knapptryckning. Se till att enheten \u00e4r i parkopplingsl\u00e4ge eller f\u00f6rs\u00f6k starta om enheten och f\u00f6rs\u00f6k sedan parkoppla igen.",
+                "title": "Fel vid kommunikation med tillbeh\u00f6ret"
+            },
+            "user": {
+                "data": {
+                    "device": "Enhet"
+                },
+                "description": "HomeKit-enheten kommunicerar \u00f6ver det lokala n\u00e4tverket med en s\u00e4ker, krypterad anslutning utan en separat HomeKit-styrenhet eller iCloud. V\u00e4lj den enhet du vill para ihop med:",
+                "title": "Val av enhet"
+            }
+        }
+    },
+    "device": {
+        "light": {
+            "name": "Lampa {index}"
+        },
+        "outlet": {
+            "name": "Uttag {index}"
+        }
+    },
+    "device_automation": {
+        "trigger_subtype": {
+            "button1": "Knapp 1",
+            "button10": "Knapp 10",
+            "button2": "Knapp 2",
+            "button3": "Knapp 3",
+            "button4": "Knapp 4",
+            "button5": "Knapp 5",
+            "button6": "Knapp 6",
+            "button7": "Knapp 7",
+            "button8": "Knapp 8",
+            "button9": "Knapp 9",
+            "doorbell": "D\u00f6rrklocka"
+        },
+        "trigger_type": {
+            "double_press": "\u201d{subtype}\u201d trycktes ned tv\u00e5 g\u00e5nger",
+            "long_press": "\u201d{subtype}\u201d trycktes ned och h\u00f6lls intryckt",
+            "single_press": "\u201d{subtype}\u201d trycktes ned"
+        }
+    },
+    "entity": {
+        "button": {
+            "clear_hold": {
+                "name": "\u00c5teruppta schema"
+            },
+            "provision_preferred_thread_credentials": {
+                "name": "Konfigurera f\u00f6redragna Thread-autentiseringsuppgifter"
+            },
+            "setup": {
+                "name": "Konfigurera"
+            }
+        },
+        "event": {
+            "button": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "double_press": "Dubbeltryck",
+                            "long_press": "L\u00e5ngt tryck",
+                            "single_press": "Enkeltryck"
+                        }
+                    }
+                }
+            },
+            "doorbell": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "double_press": "Dubbeltryck",
+                            "long_press": "L\u00e5ngt tryck",
+                            "single_press": "Enkeltryck"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "elevation": {
+                "name": "H\u00f6jd"
+            },
+            "sensitivity": {
+                "name": "K\u00e4nslighet"
+            },
+            "spray_quantity": {
+                "name": "Spraym\u00e4ngd"
+            },
+            "volume": {
+                "name": "Volym"
+            }
+        },
+        "select": {
+            "air_purifier_state_target": {
+                "name": "Luftrenarl\u00e4ge",
+                "state": {
+                    "automatic": "Automatisk",
+                    "manual": "Manuell"
+                }
+            },
+            "ecobee_mode": {
+                "name": "Aktuellt l\u00e4ge",
+                "state": {
+                    "away": "Borta",
+                    "home": "Hemma",
+                    "sleep": "Vilol\u00e4ge"
+                }
+            },
+            "temperature_display_units": {
+                "name": "Enheter f\u00f6r temperaturvisning",
+                "state": {
+                    "celsius": "Celsius",
+                    "fahrenheit": "Fahrenheit"
+                }
+            }
+        },
+        "sensor": {
+            "air_purifier_state_current": {
+                "name": "Luftrenarstatus",
+                "state": {
+                    "idle": "Inaktiv",
+                    "inactive": "Inaktiv",
+                    "purifying": "Renar"
+                }
+            },
+            "thread_node_capabilities": {
+                "name": "Thread-funktioner",
+                "state": {
+                    "border_router_capable": "Kan fungera som gr\u00e4nsrouter",
+                    "full": "Fullst\u00e4ndig slutenhet",
+                    "minimal": "Minimal slutenhet",
+                    "none": "Ingen",
+                    "router_eligible": "Slutenhet som kan bli router",
+                    "sleepy": "Vilande slutenhet"
+                }
+            },
+            "thread_status": {
+                "name": "Thread-status",
+                "state": {
+                    "border_router": "Gr\u00e4nsrouter",
+                    "child": "Barnnod",
+                    "detached": "Fr\u00e5nkopplad",
+                    "disabled": "Inaktiverad",
+                    "joining": "Ansluter",
+                    "leader": "Ledare",
+                    "router": "Router"
+                }
+            },
+            "valve_position": {
+                "name": "Ventilposition"
+            },
+            "water_level": {
+                "name": "Vattenniv\u00e5"
+            }
+        },
+        "switch": {
+            "airplay_enable": {
+                "name": "Aktivera AirPlay"
+            },
+            "lock_physical_controls": {
+                "name": "L\u00e5s fysiska reglage"
+            },
+            "mute": {
+                "name": "Ljud av"
+            },
+            "pairing_mode": {
+                "name": "Parkopplingsl\u00e4ge"
+            },
+            "sleep_mode": {
+                "name": "Vilol\u00e4ge"
+            }
+        }
+    },
+    "title": "HomeKit-enhet"
+}

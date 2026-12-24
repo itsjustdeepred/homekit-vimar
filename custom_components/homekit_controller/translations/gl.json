@@ -1,0 +1,213 @@
+{
+    "config": {
+        "abort": {
+            "accessory_disconnected_error": "Produciuse un erro de conectividade ao tentar emparellar con este dispositivo.\n\n{error}",
+            "accessory_not_found_error": "Non se pode engadir o emparellamento porque xa non se atopa o dispositivo.",
+            "already_configured": "O accesorio xa est\u00e1 configurado con este controlador.",
+            "already_in_progress": "Isto xa se est\u00e1 a configurar. Remata a configuraci\u00f3n existente antes de comezar de novo.",
+            "already_paired": "Este accesorio xa est\u00e1 emparellado con outro dispositivo. Restablece o accesorio e t\u00e9ntao de novo.",
+            "ignored_model": "O soporte de HomeKit para este modelo est\u00e1 bloqueado porque hai dispo\u00f1ible unha integraci\u00f3n nativa con m\u00e1is funci\u00f3ns.",
+            "invalid_config_entry": "Este dispositivo aparece listo para emparellar, pero xa hai en Home Assistant unha entrada de configuraci\u00f3n en conflito que hai que eliminar primeiro.",
+            "invalid_properties": "O dispositivo anunciou propiedades non v\u00e1lidas.",
+            "no_devices": "Non se atopou ning\u00fan dispositivo sen emparellar"
+        },
+        "error": {
+            "authentication_error": "C\u00f3digo de HomeKit incorrecto. Compr\u00f3bao e t\u00e9ntao de novo.",
+            "insecure_setup_code": "O c\u00f3digo de configuraci\u00f3n solicitado non \u00e9 seguro por ser trivial. Este accesorio non cumpre os requisitos b\u00e1sicos de seguridade.",
+            "max_peers_error": "O dispositivo rexeitou engadir o emparellamento porque non ten espazo libre para emparellamentos.",
+            "pairing_failed": "Produciuse un erro non xestionado ao tentar emparellar con este dispositivo. Pode ser un fallo temporal ou que o teu dispositivo non sexa compatible actualmente: {error}",
+            "unable_to_pair": "Non \u00e9 posible emparellar; t\u00e9ntao de novo.",
+            "unknown_error": "O dispositivo informou dun erro desco\u00f1ecido. Fallou o emparellamento."
+        },
+        "flow_title": "{name} ({category})",
+        "step": {
+            "busy_error": {
+                "description": "Cancela o emparellamento en todos os controladores ou tenta reiniciar o dispositivo e despois volve tentar emparellalo.",
+                "title": "O dispositivo xa se est\u00e1 a emparellar con outro controlador"
+            },
+            "max_tries_error": {
+                "description": "O dispositivo recibiu m\u00e1is de 100 intentos de autenticaci\u00f3n fallidos. Tenta reiniciar o dispositivo e despois volve tentar emparellalo.",
+                "title": "Superouse o n\u00famero m\u00e1ximo de intentos de autenticaci\u00f3n"
+            },
+            "pair": {
+                "data": {
+                    "allow_insecure_setup_codes": "Permitir o emparellamento con c\u00f3digos de configuraci\u00f3n inseguros.",
+                    "pairing_code": "C\u00f3digo de emparellamento"
+                },
+                "description": "HomeKit Device comun\u00edcase con {name} ({category}) pola rede local mediante unha conexi\u00f3n cifrada segura sen un HomeKit Controller separado nin iCloud. Introduce o teu c\u00f3digo de emparellamento de HomeKit de oito d\u00edxitos (co formato XXX-XX-XXX) para usar este accesorio. Este c\u00f3digo adoita estar no propio dispositivo ou na embalaxe, a mi\u00fado preto dun c\u00f3digo de barras de HomeKit, xunto \u00e1 imaxe dunha casi\u00f1a.",
+                "title": "Emparellar cun dispositivo mediante HomeKit Accessory Protocol"
+            },
+            "protocol_error": {
+                "description": "Pode que o dispositivo non estea en modo de emparellamento e que requira premer un bot\u00f3n f\u00edsico ou virtual. Aseg\u00farate de que o dispositivo est\u00e1 en modo de emparellamento ou tenta reinicialo e despois volve tentar emparellalo.",
+                "title": "Erro ao comunicar co accesorio"
+            },
+            "user": {
+                "data": {
+                    "device": "Dispositivo"
+                },
+                "description": "HomeKit Device comun\u00edcase pola rede local mediante unha conexi\u00f3n cifrada segura sen un HomeKit Controller separado nin iCloud. Selecciona o dispositivo co que queres emparellar:",
+                "title": "Selecci\u00f3n do dispositivo"
+            }
+        }
+    },
+    "device": {
+        "light": {
+            "name": "Luz {index}"
+        },
+        "outlet": {
+            "name": "Toma {index}"
+        }
+    },
+    "device_automation": {
+        "trigger_subtype": {
+            "button1": "Bot\u00f3n 1",
+            "button10": "Bot\u00f3n 10",
+            "button2": "Bot\u00f3n 2",
+            "button3": "Bot\u00f3n 3",
+            "button4": "Bot\u00f3n 4",
+            "button5": "Bot\u00f3n 5",
+            "button6": "Bot\u00f3n 6",
+            "button7": "Bot\u00f3n 7",
+            "button8": "Bot\u00f3n 8",
+            "button9": "Bot\u00f3n 9",
+            "doorbell": "Timbre"
+        },
+        "trigger_type": {
+            "double_press": "\"{subtype}\" premido d\u00faas veces",
+            "long_press": "\"{subtype}\" premido e mantido",
+            "single_press": "\"{subtype}\" premido"
+        }
+    },
+    "entity": {
+        "button": {
+            "clear_hold": {
+                "name": "Borrar a retenci\u00f3n"
+            },
+            "provision_preferred_thread_credentials": {
+                "name": "Aprovisionar as credenciais Thread preferidas"
+            },
+            "setup": {
+                "name": "Configuraci\u00f3n"
+            }
+        },
+        "event": {
+            "button": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "double_press": "Pulsaci\u00f3n dobre",
+                            "long_press": "Pulsaci\u00f3n longa",
+                            "single_press": "Pulsaci\u00f3n \u00fanica"
+                        }
+                    }
+                }
+            },
+            "doorbell": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "double_press": "Pulsaci\u00f3n dobre",
+                            "long_press": "Pulsaci\u00f3n longa",
+                            "single_press": "Pulsaci\u00f3n \u00fanica"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "elevation": {
+                "name": "Altitude"
+            },
+            "sensitivity": {
+                "name": "Sensibilidade"
+            },
+            "spray_quantity": {
+                "name": "Cantidade de pulverizaci\u00f3n"
+            },
+            "volume": {
+                "name": "Volume"
+            }
+        },
+        "select": {
+            "air_purifier_state_target": {
+                "name": "Modo do purificador de aire",
+                "state": {
+                    "automatic": "Autom\u00e1tica",
+                    "manual": "Manual"
+                }
+            },
+            "ecobee_mode": {
+                "name": "Modo actual",
+                "state": {
+                    "away": "F\u00f3ra",
+                    "home": "Na casa",
+                    "sleep": "Durmir"
+                }
+            },
+            "temperature_display_units": {
+                "name": "Unidades de visualizaci\u00f3n da temperatura",
+                "state": {
+                    "celsius": "Celsius",
+                    "fahrenheit": "Fahrenheit"
+                }
+            }
+        },
+        "sensor": {
+            "air_purifier_state_current": {
+                "name": "Estado do purificador de aire",
+                "state": {
+                    "idle": "Inactivo",
+                    "inactive": "Inactivo",
+                    "purifying": "Purificando"
+                }
+            },
+            "thread_node_capabilities": {
+                "name": "Capacidades Thread",
+                "state": {
+                    "border_router_capable": "Apto para router de bordo",
+                    "full": "Dispositivo final completo",
+                    "minimal": "Dispositivo final m\u00ednimo",
+                    "none": "Ning\u00fan",
+                    "router_eligible": "Dispositivo final apto para router",
+                    "sleepy": "Dispositivo final durmido"
+                }
+            },
+            "thread_status": {
+                "name": "Estado Thread",
+                "state": {
+                    "border_router": "Router de bordo",
+                    "child": "Fillo",
+                    "detached": "Separado",
+                    "disabled": "Desactivado",
+                    "joining": "Un\u00edndose",
+                    "leader": "L\u00edder",
+                    "router": "Router"
+                }
+            },
+            "valve_position": {
+                "name": "Posici\u00f3n da v\u00e1lvula"
+            },
+            "water_level": {
+                "name": "Nivel da auga"
+            }
+        },
+        "switch": {
+            "airplay_enable": {
+                "name": "Activar AirPlay"
+            },
+            "lock_physical_controls": {
+                "name": "Bloquear os controis f\u00edsicos"
+            },
+            "mute": {
+                "name": "Silenciar"
+            },
+            "pairing_mode": {
+                "name": "Modo de emparellamento"
+            },
+            "sleep_mode": {
+                "name": "Modo de repouso"
+            }
+        }
+    },
+    "title": "HomeKit Device"
+}
