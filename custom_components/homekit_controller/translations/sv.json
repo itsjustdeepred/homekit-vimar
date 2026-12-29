@@ -34,7 +34,7 @@
                     "allow_insecure_setup_codes": "Till\u00e5t parkoppling med os\u00e4kra installationskoder.",
                     "pairing_code": "Parkopplingskod"
                 },
-                "description": "HomeKit-enheten kommunicerar med {name} ({category}) \u00f6ver det lokala n\u00e4tverket med en s\u00e4ker, krypterad anslutning, utan en separat HomeKit-styrenhet eller iCloud. Ange din \u00e5ttasiffriga HomeKit-parkopplingskod (i formatet XXX-XX-XXX) f\u00f6r att anv\u00e4nda tillbeh\u00f6ret. Koden finns vanligtvis p\u00e5 enheten eller i f\u00f6rpackningen, ofta n\u00e4ra en HomeKit-streckkod och bredvid bilden av ett litet hus.",
+                "description": "Integrationen HomeKit Device kommunicerar med {name} ({category}) \u00f6ver det lokala n\u00e4tverket med en s\u00e4ker, krypterad anslutning, utan en separat HomeKit-styrenhet eller iCloud. Ange din \u00e5ttasiffriga HomeKit-parkopplingskod (i formatet XXX-XX-XXX) f\u00f6r att anv\u00e4nda tillbeh\u00f6ret. Koden finns vanligtvis p\u00e5 enheten eller i f\u00f6rpackningen, ofta n\u00e4ra en HomeKit-streckkod och bredvid bilden av ett litet hus.",
                 "title": "Parkoppla med en enhet via HomeKit Accessory Protocol"
             },
             "protocol_error": {
@@ -84,7 +84,7 @@
                 "name": "\u00c5teruppta schema"
             },
             "provision_preferred_thread_credentials": {
-                "name": "Konfigurera f\u00f6redragna Thread-autentiseringsuppgifter"
+                "name": "\u00d6verf\u00f6r uppgifter f\u00f6r det f\u00f6redragna Thread-n\u00e4tverket"
             },
             "setup": {
                 "name": "Konfigurera"
